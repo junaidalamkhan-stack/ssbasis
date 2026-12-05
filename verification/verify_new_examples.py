@@ -1,6 +1,6 @@
 """
 verify_new_examples.py -- independent checks (no Singular) of the two
-examples added in the revision:
+paper examples 4.5 and 4.6:
   (A) R = K[x,y]/(x^2), natural grading, f = y + xy   (char 0, 2, 3)
   (B) S = Q[e]/(e^2), R = S[x,y], deg x = 1, deg y = 2, F = {x+y, e*y}
 In (B) coefficients in S are handled by treating e as a variable of degree 0

@@ -1,14 +1,14 @@
 """
 check_session_outputs.py -- independently checks every kernel generator,
 lifting and normal form printed by ssbasis.lib (v1.1 or v1.2) in
-  ../examples/examples_output.txt   (every session of the revised manuscript)
+  ../examples/examples_output.txt   (paper examples and additional tests)
   ../tests/regression_output.txt    (quotient rings, Z, Z/4, degree-0 variable)
 For each SSliftingTest block: leading forms recomputed; each u is homogeneous
 and in ker(pi); each lifting l is in ker(psi) with Omega-LF(l) = u; each
 'NO lifting' verdict (lifting test) agrees with the exhaustive test and the printed normal
 form w is nonzero with leading form outside S[LF(F)]; the printed u's
 generate ker(pi) in all degrees up to a bound.
-Blocks whose ring has a degree-0 variable (Example 4.11, test Z1) are
+Blocks whose ring has a degree-0 variable (Example 4.5, test Z1) are
 checked by verify_new_examples.py and by hand instead, and skipped here;
 so is test P1 (coefficient field Q(a)), whose kernel is zero because the
 Jacobian determinant of x+ay, xy is x-ay, which is nonzero.
@@ -20,17 +20,17 @@ T = os.path.join(HERE, '..')
 
 # (file, header substring, mod, variables, W, kill, max degree for generation check)
 SPECS = [
- ('examples/examples_output.txt', 'Example 4.2 ', 0, ['x','y','z'], [[1,1,0],[0,2,1]], [], (4, 9)),
- ('examples/examples_output.txt', 'Example 4.4 ', 0, ['x','y'], [[1,1]], [], (10,)),
- ('examples/examples_output.txt', 'Example 4.5 (Q', 0, ['x','y'], [[1,1]], [], (10,)),
- ('examples/examples_output.txt', 'Example 4.6 ', 4, ['x','y'], [[1,0],[0,1]], [], (5, 18)),
- ('examples/examples_output.txt', 'Example 4.7 ', 4, ['x','y'], [[1,1]], [], (12,)),
- ('examples/examples_output.txt', 'Example 4.9 ', 6, ['x','y'], [[1,1]], [], (12,)),
- ('examples/examples_output.txt', 'Example 4.10 ', 6, ['x','y','z'], [[1,0,1],[0,1,1]], [], (6, 12)),
- ('examples/examples_output.txt', 'Example 2.5 ', 0, ['x','y','z'], [[1,1,1]], [], (12,)),
- ('examples/examples_output.txt', 'Example 4.12 (non-reduced', 0, ['x','y'], [[1,1]], [(2,0)], (10,)),
- ('examples/examples_output.txt', 'Example 4.12 in characteristic 2', 2, ['x','y'], [[1,1]], [(2,0)], (10,)),
- ('examples/examples_output.txt', 'Example 4.12 in characteristic 3', 3, ['x','y'], [[1,1]], [(2,0)], (10,)),
+ ('examples/examples_output.txt', 'Additional test A (integer grading) ', 0, ['x','y','z'], [[1,1,0],[0,2,1]], [], (4, 9)),
+ ('examples/examples_output.txt', 'Additional test B (natural grading) ', 0, ['x','y'], [[1,1]], [], (10,)),
+ ('examples/examples_output.txt', 'Additional test C (completion) (Q', 0, ['x','y'], [[1,1]], [], (10,)),
+ ('examples/examples_output.txt', 'Example 4.2(i) ', 4, ['x','y'], [[1,0],[0,1]], [], (5, 18)),
+ ('examples/examples_output.txt', 'Example 4.2(ii) ', 4, ['x','y'], [[1,1]], [], (12,)),
+ ('examples/examples_output.txt', 'Example 4.4 ', 6, ['x','y'], [[1,1]], [], (12,)),
+ ('examples/examples_output.txt', 'Additional test D (Z/6 multigrading) ', 6, ['x','y','z'], [[1,0,1],[0,1,1]], [], (6, 12)),
+ ('examples/examples_output.txt', 'Example 3.20 ', 0, ['x','y','z'], [[1,1,1]], [], (12,)),
+ ('examples/examples_output.txt', 'Example 4.6 (non-reduced', 0, ['x','y'], [[1,1]], [(2,0)], (10,)),
+ ('examples/examples_output.txt', 'Example 4.6 in characteristic 2', 2, ['x','y'], [[1,1]], [(2,0)], (10,)),
+ ('examples/examples_output.txt', 'Example 4.6 in characteristic 3', 3, ['x','y'], [[1,1]], [(2,0)], (10,)),
  ('tests/regression_output.txt', 'Q1:', 0, ['x','y'], [[1,1]], [(2,0)], (10,)),
  ('tests/regression_output.txt', 'Q2:', 2, ['x','y'], [[1,1]], [(2,0)], (10,)),
  ('tests/regression_output.txt', 'Q4:', 3, ['x','y'], [[1,1]], [(2,0)], (10,)),
