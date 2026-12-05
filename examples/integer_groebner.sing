@@ -1,5 +1,5 @@
 // integer_groebner.sing -- the computation behind "this holds over every field"
-// in Example 4.4 of the revised manuscript (numbering as in the revised version).
+// for additional tests B and C.
 // A strong standard basis G of J = <Y_i - LF(h_i)> in Z[x,y,Y] is computed for
 // an elimination order for x,y.  If every leading coefficient of G is +1 or -1,
 // then G reduces modulo every prime p to a Groebner basis of J mod p, so the
@@ -31,7 +31,7 @@ proc sameideal(ideal A, ideal B)
   return((size(reduce(A, std(B))) == 0) && (size(reduce(B, std(A))) == 0));
 }
 
-"===== Example 4.4: h = x+y, xy, x2-x, x3-x; leading forms x+y, xy, x2, x3 =====";
+"===== Additional test B (natural grading): h = x+y, xy, x2-x, x3-x; leading forms x+y, xy, x2, x3 =====";
 ring r44 = integer,(x,y,Y1,Y2,Y3,Y4),(dp(2),dp(4));
 ideal G = std(ideal(Y1-(x+y), Y2-xy, Y3-x2, Y4-x3));
 "all leading coefficients +1 or -1:"; allunit(G);
@@ -39,7 +39,7 @@ ideal C = Y2*Y3+Y3^2-Y1*Y4, Y1^2*Y3-Y2^2+Y3^2-2*Y1*Y4, Y1*Y3^2-Y2*Y4-Y3*Y4, Y3^3
 "x,y-free elements generate <c1,c2,c3,c4> over Z:"; sameideal(xyfree(G), C);
 kill r44;
 
-"===== Example 4.5: leading forms x2, xy, y2, y3 =====";
+"===== Additional test C (completion): leading forms x2, xy, y2, y3 =====";
 ring r45 = integer,(x,y,Y1,Y2,Y3,Y4),(dp(2),dp(4));
 ideal G = std(ideal(Y1-x2, Y2-xy, Y3-y2, Y4-y3));
 "all leading coefficients +1 or -1:"; allunit(G);
@@ -47,7 +47,7 @@ ideal C = Y2^2-Y1*Y3, Y3^3-Y4^2;
 "x,y-free elements generate <c1,c2> over Z:"; sameideal(xyfree(G), C);
 kill r45;
 
-"===== Example 4.5 after completion: h5 = y, leading forms x2, xy, y2, y3, y =====";
+"===== Additional test C (completion) after completion: h5 = y, leading forms x2, xy, y2, y3, y =====";
 ring r45c = integer,(x,y,Y1,Y2,Y3,Y4,Y5),(dp(2),dp(5));
 ideal G = std(ideal(Y1-x2, Y2-xy, Y3-y2, Y4-y3, Y5-y));
 "all leading coefficients +1 or -1:"; allunit(G);
