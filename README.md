@@ -7,21 +7,18 @@ Companion code for the paper
 
 Section 4.1 of the paper describes the library; Lemma 4.1 justifies its two main computational steps. The repository contains the Singular library `ssbasis.lib`, the Singular sessions of the paper with their stored outputs, regression tests, and independent verification scripts in Python and Lean 4.
 
-## Example numbering
+## Paper examples
 
-The scripts, stored outputs and verification files label the examples as in the revised manuscript that the code was prepared for. The table gives the corresponding numbers in the final version of the paper.
+| Paper reference | Computation |
+|---|---|
+| Examples 2.5 and 3.20 | Nontermination under the lexicographic grading and a finite SS-basis under the natural grading |
+| Example 4.2(i) | Z/4, lexicographic multigrading |
+| Example 4.2(ii) | Z/4, natural grading and completion |
+| Example 4.4 | Z/6, natural grading |
+| Example 4.5 | Dual numbers with a weighted grading |
+| Example 4.6 | Non-reduced algebra in characteristics 0, 2 and 3 |
 
-| Label in the code | Final paper | Content |
-|---|---|---|
-| Example 2.5 | Example 2.5 (see also Example 3.16) | ℚ[x,y,z], ℕ²-grading (a+2b, b+c): no finite SS-basis; natural grading: SS-basis |
-| Example 4.6 | Example 4.2 (i) | ℤ₄[x,y], lexicographic multigrading |
-| Example 4.7 | Example 4.2 (ii) | ℤ₄[x,y], natural grading: not an SS-basis, one completion step |
-| Example 4.9 | Example 4.3 | ℤ₆[x,y], natural grading |
-| Example 4.11 | Example 4.4 | dual numbers ℚ[ε]/(ε²), weighted grading |
-| Example 4.12 | Example 4.5 | non-reduced algebra K[x,y]/(x²), characteristics 0, 2, 3 |
-| Examples 4.2, 4.4, 4.5, 4.10 | — | further sessions over ℤ, ℚ and ℤ₆ kept as additional examples |
-
-Example 1.6 and Remark 2.8 have the same numbers in both versions.
+Additional tests A through D cover integer coefficients, natural grading, completion, and Z/6 multigrading. The scripts and stored outputs label these separately from the paper examples.
 
 ## Installation
 
@@ -57,7 +54,7 @@ L[1];                                   // adjoins 2x+2y; L[3] = 1: terminated
 * **Coefficients** (`A0`): a field (characteristic 0 or p, also with parameters), `integer` (ℤ) or `(integer,n)` (ℤ/n).
 * **Ring**: a polynomial ring `A0[x1..xn]` or a quotient ring (`qring`) by an ideal that is homogeneous for `W`.
 * **Grading**: a k × n `intmat` `W` with non-negative entries; the degree of x^a is W·a, compared lexicographically (first row first).
-* **Variables of degree 0**: a variable whose column of `W` is zero has degree 0 and belongs to S = R₀. Then S = A0[those variables] modulo the degree-zero part of the quotient ideal. This is how the dual numbers ℚ[ε]/(ε²) are entered (Example 4.4): `ring r = 0,(e,x,y),dp; qring q = std(ideal(e2)); intmat W[1][3] = 0,1,2;`.
+* **Variables of degree 0**: a variable whose column of `W` is zero has degree 0 and belongs to S = R₀. Then S = A0[those variables] modulo the degree-zero part of the quotient ideal. This is how the dual numbers ℚ[ε]/(ε²) are entered (Example 4.5): `ring r = 0,(e,x,y),dp; qring q = std(ideal(e2)); intmat W[1][3] = 0,1,2;`.
 * **Generators**: an `ideal G`. Constants (degree 0) are allowed.
 
 ## Unsupported input (raises an ERROR)
@@ -84,7 +81,7 @@ Over ℤ and ℤ/n the method relies on Singular's standard bases over these rin
 
 ## Known limitations
 
-* Algorithm 1 need not terminate (it terminates iff a finite SS-basis exists, Theorem 3.14), so `SScomplete` takes a bound on the number of passes.
+* Algorithm 1 need not terminate (it terminates iff a finite SS-basis exists, Theorem 3.17), so `SScomplete` takes a bound on the number of passes.
 * The lifting test (`SSliftingTest(G,W,1)`) needs ker ψ, whose elimination can be slow for inhomogeneous generators over ℤ/n: one random case with three cubic generators over ℤ₆[x,y]/(y³) takes more than 20 s, while the default reduction test settles it in about 0.01 s. `SScomplete` always uses the reduction test.
 * When the basering is a `qring` over ℤ whose ideal contains a constant m (so that the coefficients are effectively ℤ/m), Singular 4.3.2 can leave terms with coefficient 0 after a multiplication. Version 1.2 removes such terms before leading forms are taken.
 * Gradings other than ℕᵏ-gradings by weight matrices, and coefficient rings other than fields, ℤ, ℤ/n and their quotients via degree-0 variables, are not implemented. The theory of Sections 2–3 is more general.
@@ -96,7 +93,7 @@ Over ℤ and ℤ/n the method relies on Singular's standard bases over these rin
 ./run_tests.sh
 ```
 
-This runs `examples/examples.sing` (every session in the paper, numbered as in the revised manuscript, with the default reduction test), `examples/integer_groebner.sing` (the strong Gröbner bases over ℤ used in Example 4.4 to cover every field) and `tests/regression.sing`, compares them with the stored outputs, and runs the independent checks in `verification/`. All outputs were produced with Singular 4.3.2 (build 4330) on Ubuntu 24.04. Another Singular version may print polynomials with terms in a different order or choose different liftings; the independent checks then remain the reference.
+This runs `examples/examples.sing` (paper examples and additional tests, with the default reduction test), `examples/integer_groebner.sing` (strong Gröbner basis checks for additional tests B and C) and `tests/regression.sing`, compares them with the stored outputs, and runs the independent checks in `verification/`. All outputs were produced with Singular 4.3.2 (build 4330) on Ubuntu 24.04. Another Singular version may print polynomials with terms in a different order or choose different liftings; the independent checks then remain the reference.
 
 ## Independent verification (`verification/`)
 
@@ -106,9 +103,9 @@ These scripts use no Singular code; they rely on exact arithmetic in pure Python
 |---|---|
 | `sslib.py` | exact polynomial arithmetic over ℤ, ℚ, ℤ/n; leading forms; formal degrees; exhaustive liftability test; degree-by-degree generation of ker π |
 | `test_sslib.py` | brute-force self-test of the ℤ/n linear algebra (3000 trials) |
-| `verify_examples.py` | 392 checks of the tables and claims of Examples 1.6, 4.2, 4.4–4.7, 4.9, 4.10 and Remark 2.8 |
+| `verify_examples.py` | 392 checks of the paper examples, Remark 2.8, and additional tests A through D |
 | `controls.py` | negative and positive controls for the checker |
-| `verify_new_examples.py` | Examples 4.11 (dual numbers) and 4.12 (non-reduced algebra, characteristics 0, 2, 3) |
+| `verify_new_examples.py` | Examples 4.5 (dual numbers) and 4.6 (non-reduced algebra, characteristics 0, 2, 3) |
 | `check_session_outputs.py` | every generator, lifting and normal form printed in `examples_output.txt` and `regression_output.txt` |
 | `crosscheck_v11.py N SEED [EXACT]` | N random cases (polynomial and quotient rings over ℚ, 𝔽₃, ℤ/4, ℤ/6; two gradings) for the reduction test (`EXACT` = 0, default) or the lifting test (`EXACT` = 1): every printed u, lifting and normal form, and the verdict against an exhaustive test. Results for seeds 11, 22, 33, 44 in `out_crosscheck_v11.txt` |
 | `lean/` | Lean 4 formalization of the order-theoretic lemmas (inherited from the referee's verification package; scope in `lean/lean_report.md`; `lean/check_axioms.sh` recompiles it and lists the axioms used) |

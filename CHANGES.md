@@ -18,7 +18,7 @@
 
 **Supplementary material**
 
-* `examples/examples_output.txt` and `tests/regression_output.txt` regenerated with Singular 4.3.2. All verdicts are unchanged. Differences from version 1.1: the reduction test prints "psi(u) has the nonzero normal form …" instead of "NO lifting; …"; two liftings differ (Example 4.2(ii) of the paper now prints Y2+3Y3+Y4, the lifting given in the paper, and Example 4.3 prints another valid lifting); line numbers in ERROR traces moved.
+* `examples/examples_output.txt` and `tests/regression_output.txt` regenerated with Singular 4.3.2. All verdicts are unchanged. Differences from version 1.1: the reduction test prints "psi(u) has the nonzero normal form …" instead of "NO lifting; …"; two liftings differ (Example 4.2(ii) of the paper now prints Y2+3Y3+Y4, the lifting given in the paper, and Example 4.4 prints another valid lifting); line numbers in ERROR traces moved.
 * `verification/check_session_outputs.py` checks every lifting and normal form in the new outputs (all checks pass).
 * `verification/crosscheck_v11.py` takes an optional third argument (0 = reduction test, 1 = lifting test), recognizes the output of the reduction test, and also compares the overall verdict with the exhaustive test. 1200 random cases in each mode: no mismatches (`out_crosscheck_v11.txt`).
 
@@ -39,7 +39,7 @@
 
 **Supplementary material**
 
-* `examples/examples.sing` reproduces every session of the revised manuscript; `examples/integer_groebner.sing` contains the strong Gröbner basis computation over ℤ used in Example 4.4.
+* `examples/examples.sing` contains the paper examples and additional tests; `examples/integer_groebner.sing` contains strong Gröbner basis checks for additional tests B and C.
 * `tests/regression.sing`: quotient rings (Q1–Q5), degree-0 variables and constants (Z1–Z7), a parameter field (P1), and one test for each class of unsupported input (R1–R9).
 * `verification/`: independent checks in Python, including a randomized comparison with version 1.0 as a negative control.
 
