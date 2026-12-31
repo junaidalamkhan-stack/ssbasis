@@ -16,12 +16,16 @@ Section 4.1 of the paper describes the library; Lemma 4.1 justifies its two main
 | Example 4.2(ii) | Z/4, natural grading and completion |
 | Example 4.3 | Dual numbers with a weighted grading |
 | Example 4.4 | Non-reduced algebra in characteristics 0, 2 and 3 |
+| Table 1 | `examples/table1.sing`: sizes, passes, verdicts and running times |
+| Remark 3.19 | `examples/redundancy.sing`: growth of the output of `SScomplete` (2, 4, 10, 26, 76, 306 elements; 64 distinct leading monomials; characteristic 5) |
+| Example 4.2(ii), Example 4.4 (p = 3), Remarks 4.5 and 4.6 | `examples/remarks.sing` |
+| Section 4.1 (strong standard bases over Z/n) | `verification/strong_bases.sing`: empirical test on random ideals, with a control |
 
 Additional tests A through E cover integer coefficients, natural grading, completion, Z/6 multigrading and a Z/6 example under the natural grading. The scripts and stored outputs label these separately from the paper examples.
 
 ## Installation
 
-Requires [Singular](https://www.singular.uni-kl.de) (tested with 4.3.2). Copy `ssbasis.lib` to your working directory, or to a directory on Singular's library search path (`SINGULARPATH`), and load it with `LIB "ssbasis.lib";`. The verification scripts need only Python 3; the Lean files need Lean 4 (tested with 4.15.0, no Mathlib).
+Requires [Singular](https://www.singular.uni-kl.de) (tested with 4.3.2 and 4.4.1). Copy `ssbasis.lib` to your working directory, or to a directory on Singular's library search path (`SINGULARPATH`), and load it with `LIB "ssbasis.lib";`. The verification scripts need only Python 3; the Lean files need Lean 4 (tested with 4.15.0, no Mathlib).
 
 ## Quick start
 

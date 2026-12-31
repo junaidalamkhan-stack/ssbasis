@@ -1,0 +1,41 @@
+// redundancy.sing -- Remark 3.19 of the revised manuscript: growth of the
+// output of SScomplete for Example 4.4 (F = {y+xy} in K[x,y]/(x^2)).
+// Usage (from this folder):  Singular -q redundancy.sing   (about one minute)
+// The expected output is redundancy_output.txt. Lines starting with TIME
+// depend on the machine; run_tests.sh ignores them when comparing.
+LIB "../ssbasis.lib";
+system("--ticks-per-sec",1000);
+"===== Characteristic 0: passes 1 to 6 =====";
+ring a = 0,(x,y),dp; qring q = std(ideal(x2)); ideal G = y+xy;
+int b; list L; int t; int dt;
+for (b=1; b<=6; b++)
+{
+  t = rtimer; L = SScomplete(G, ssNatural(), b); dt = rtimer - t;
+  "passes " + string(b) + ": " + string(ncols(L[1])) + " elements, last pass adjoined nothing: " + string(L[3]);
+  "TIME passes " + string(b) + ": " + string(dt) + " ms";
+}
+"===== Distinct leading monomials of the 306 elements =====";
+ideal F = L[1]; int i; int j; int isnew; poly m; list seen; int nmin = 1000; int nmax = 0; int other = 0;
+for (i=1; i<=ncols(F); i++)
+{
+  m = leadmonom(ssLeadForm(F[i], ssNatural()));
+  isnew = 1; for (j=1; j<=size(seen); j++) { if (seen[j] == m) { isnew = 0; } }
+  if (isnew) { seen[size(seen)+1] = m; }
+}
+for (i=1; i<=size(seen); i++)
+{
+  if (leadexp(seen[i])[1] <> 1) { other++; }
+  if (leadexp(seen[i])[2] < nmin) { nmin = leadexp(seen[i])[2]; }
+  if (leadexp(seen[i])[2] > nmax) { nmax = leadexp(seen[i])[2]; }
+}
+"distinct leading monomials: " + string(size(seen)) + ", all of the form x*y^n: " + string(other == 0) + ", n from " + string(nmin) + " to " + string(nmax);
+kill q; kill a;
+"===== Characteristic 5 =====";
+ring a5 = 5,(x,y),dp; qring q5 = std(ideal(x2)); ideal G = y+xy;
+list L5 = SScomplete(G, ssNatural(), 10);
+"output of SScomplete: " + string(ncols(L5[1])) + " elements after " + string(L5[2]) + " passes, last pass adjoined nothing: " + string(L5[3]);
+L5[1];
+"{f, f^2, ..., f^5}:";
+ideal B5 = y+xy, (y+xy)^2, (y+xy)^3, (y+xy)^4, (y+xy)^5;
+SSliftingTest(B5, ssNatural());
+quit;

@@ -1,0 +1,38 @@
+// table1.sing -- Table 1 of the revised manuscript (31 December 2026):
+// input and output sizes, number of passes of SScomplete, verdicts of the
+// reduction test and of the lifting test, and running times.
+// Usage (from this folder):  Singular -q table1.sing
+// The expected output is table1_output.txt. Lines starting with TIME depend
+// on the machine; run_tests.sh ignores them when comparing.
+LIB "../ssbasis.lib";
+system("--ticks-per-sec",1000);
+proc row(string name, ideal G, intmat W, int b)
+{
+  int t = rtimer; list L = SSliftingData(G,W); int t1 = rtimer - t;
+  t = rtimer; list L1 = SSliftingData(G,W,1); int t2 = rtimer - t;
+  t = rtimer; list C = SScomplete(G,W,b); int t3 = rtimer - t;
+  name + ": |F| = " + string(ncols(G)) + ", |F'| = " + string(ncols(C[1])) + ", passes " + string(C[2]) + ", last pass adjoined nothing: " + string(C[3]) + ", SS-basis (reduction test / lifting test): " + string(L[1]) + "/" + string(L1[1]);
+  "TIME " + name + ": test " + string(t1) + " ms, lifting test " + string(t2) + " ms, completion " + string(t3) + " ms";
+}
+ring r1 = (integer,4),(x,y),dp; ideal G = xy3+y4, y3+2y, 2x+y3;
+row("Example 4.2(i), Z/4, lexicographic", G, ssLex(), 10);
+row("Example 4.2(ii), Z/4, natural", G, ssNatural(), 10);
+kill r1;
+ring d = 0,(e,x,y),dp; qring dq = std(ideal(e2)); ideal G = x+y, e*y; intmat W[1][3] = 0,1,2;
+row("Example 4.3, dual numbers", G, W, 10);
+kill dq; kill d;
+ring a2 = 2,(x,y),dp; qring q2 = std(ideal(x2)); ideal G = y+xy;
+row("Example 4.4, p = 2", G, ssNatural(), 10); kill q2; kill a2;
+ring a3 = 3,(x,y),dp; qring q3 = std(ideal(x2)); ideal G = y+xy;
+row("Example 4.4, p = 3", G, ssNatural(), 10); kill q3; kill a3;
+ring a5 = 5,(x,y),dp; qring q5 = std(ideal(x2)); ideal G = y+xy;
+row("Example 4.4, p = 5", G, ssNatural(), 10); kill q5; kill a5;
+ring a7 = 7,(x,y),dp; qring q7 = std(ideal(x2)); ideal G = y+xy;
+row("Example 4.4, p = 7", G, ssNatural(), 10); kill q7; kill a7;
+ring a0 = 0,(x,y),dp; qring q0 = std(ideal(x2)); ideal G = y+xy;
+row("Example 4.4, characteristic 0, at most 5 passes", G, ssNatural(), 5); kill q0; kill a0;
+ring e320 = 0,(x,y,z),dp; ideal G = xy+yz, xy2z, xy3z2; intmat W320[2][3] = 1,2,0, 0,1,1;
+row("Example 3.20, at most 5 passes", G, W320, 5); kill e320;
+ring z4 = (integer,4),(x,y),dp; ideal G = y+2xy;
+row("Remark 4.5, Z/4, natural", G, ssNatural(), 10); kill z4;
+quit;

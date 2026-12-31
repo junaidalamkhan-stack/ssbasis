@@ -13,8 +13,12 @@ checked by verify_new_examples.py and by hand instead, and skipped here;
 so is test P1 (coefficient field Q(a)), whose kernel is zero because the
 Jacobian determinant of x+ay, xy is x-ay, which is nonzero.
 """
-import re, os
+import re, os, sys
 from sslib import *
+# Optional: --replace OLD NEW checks the file NEW (e.g. a fresh output) in place of OLD.
+REPLACE = {}
+if len(sys.argv) >= 4 and sys.argv[1] == '--replace':
+    REPLACE[sys.argv[2]] = sys.argv[3]
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = os.path.join(HERE, '..')
 
@@ -55,7 +59,7 @@ def split_tests(section):
 
 ok_all = True; n_blocks = 0; n_u = 0; n_lift = 0; n_nolift = 0
 for fname, header, mod, X, W, kill, box in SPECS:
-    text = open(os.path.join(T, fname)).read()
+    text = open(os.path.join(T, REPLACE.get(fname, fname))).read()
     sec = blocks_of(text, header)
     if sec is None:
         print('MISSING section', header); ok_all = False; continue

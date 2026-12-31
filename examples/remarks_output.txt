@@ -1,0 +1,76 @@
+===== Example 4.2(ii): F' = F + {2x+2y}, reduction test and lifting test =====
+Generators, degrees, leading forms:
+  f1 = xy3+y4   degree (4)   leading form: xy3+y4
+  f2 = y3+2y   degree (3)   leading form: y3
+  f3 = y3+2x   degree (3)   leading form: y3
+  f4 = 2x+2y   degree (1)   leading form: 2x+2y
+Generators of ker(pi): 4
+u1 = 2*Y4   Omega (1)
+   lifting: 2*Y4
+u2 = Y4^2   Omega (2)
+   lifting: Y4^2
+u3 = Y2+3*Y3   Omega (3)
+   lifting: Y2+3*Y3+Y4
+u4 = Y3*Y4+2*Y1   Omega (4)
+   lifting: Y3*Y4+2*Y1
+RESULT: every generator lifts, so the generators form an SS-basis
+Generators, degrees, leading forms:
+  f1 = xy3+y4   degree (4)   leading form: xy3+y4
+  f2 = y3+2y   degree (3)   leading form: y3
+  f3 = y3+2x   degree (3)   leading form: y3
+  f4 = 2x+2y   degree (1)   leading form: 2x+2y
+Generators of ker(pi): 4
+u1 = 2*Y4   Omega (1)
+   lifting: 2*Y4
+u2 = Y4^2   Omega (2)
+   lifting: Y4^2
+u3 = Y2+3*Y3   Omega (3)
+   lifting: Y2+3*Y3+3*Y4
+u4 = Y3*Y4+2*Y1   Omega (4)
+   lifting: Y3*Y4+2*Y1
+RESULT: every generator lifts, so the generators form an SS-basis
+===== Example 4.4, p = 3: output of the first and of the first two passes =====
+_[1]=xy+y
+_[2]=-xy2+y2
+_[1]=xy+y
+_[2]=-xy2+y2
+_[3]=y3
+_[4]=xy4+y4
+===== Remark 4.5: g = y+2xy in Z/4[x,y], natural grading =====
+_[1]=2xy+y
+_[2]=2y
+_[3]=y2
+passes 2 last pass adjoined nothing 1
+Generators, degrees, leading forms:
+  f1 = 2xy+y   degree (2)   leading form: 2xy
+  f2 = 2y   degree (1)   leading form: 2y
+  f3 = y2   degree (2)   leading form: y2
+Generators of ker(pi): 5
+u1 = 2*Y2   Omega (1)
+   lifting: 2*Y2
+u2 = 2*Y1   Omega (2)
+   lifting: 2*Y1+Y2
+u3 = Y2^2   Omega (2)
+   lifting: Y2^2
+u4 = Y1*Y2   Omega (3)
+   lifting: Y1*Y2+2*Y3
+u5 = Y1^2   Omega (4)
+   lifting: Y1^2+3*Y3
+RESULT: every generator lifts, so the generators form an SS-basis
+===== Remark 4.6: g1 = 2x+y, g2 = 2y in Z/4[x,y], lexicographic order =====
+g1^2 = y2   g1*g2 = 2y2   g2^2 = 0
+Generators, degrees, leading forms:
+  f1 = 2x+y   degree (1,0)   leading form: 2x
+  f2 = 2y   degree (0,1)   leading form: 2y
+Generators of ker(pi): 5
+u1 = 2*Y2   Omega (0,1)
+   lifting: 2*Y2
+u2 = Y2^2   Omega (0,2)
+   lifting: Y2^2
+u3 = 2*Y1   Omega (1,0)
+   lifting: 2*Y1+Y2
+u4 = Y1*Y2   Omega (1,1)
+   psi(u4) has the nonzero normal form 2y2
+u5 = Y1^2   Omega (2,0)
+   psi(u5) has the nonzero normal form y2
+RESULT: NOT an SS-basis

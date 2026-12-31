@@ -1,0 +1,27 @@
+// remarks.sing -- further computations quoted in the revised manuscript:
+// Example 4.2(ii) (liftings for the completed set), Example 4.4 with p = 3
+// (the first two passes), Remark 4.5 (Z/4) and Remark 4.6 (term order over Z/4).
+// Usage (from this folder):  Singular -q remarks.sing
+// The expected output is remarks_output.txt.
+LIB "../ssbasis.lib";
+"===== Example 4.2(ii): F' = F + {2x+2y}, reduction test and lifting test =====";
+ring r1 = (integer,4),(x,y),dp; ideal G = xy3+y4, y3+2y, 2x+y3, 2x+2y;
+SSliftingTest(G, ssNatural());
+SSliftingTest(G, ssNatural(), 1);
+kill r1;
+"===== Example 4.4, p = 3: output of the first and of the first two passes =====";
+ring a3 = 3,(x,y),dp; qring q3 = std(ideal(x2)); ideal G = y+xy;
+list C1 = SScomplete(G, ssNatural(), 1); C1[1];
+list C2 = SScomplete(G, ssNatural(), 2); C2[1];
+kill q3; kill a3;
+"===== Remark 4.5: g = y+2xy in Z/4[x,y], natural grading =====";
+ring z4 = (integer,4),(x,y),dp; ideal G = y+2xy;
+list C = SScomplete(G, ssNatural(), 10);
+C[1]; "passes", C[2], "last pass adjoined nothing", C[3];
+SSliftingTest(C[1], ssNatural());
+kill z4;
+"===== Remark 4.6: g1 = 2x+y, g2 = 2y in Z/4[x,y], lexicographic order =====";
+ring z4l = (integer,4),(x,y),dp; ideal G = 2x+y, 2y;
+"g1^2 =", G[1]^2, "  g1*g2 =", G[1]*G[2], "  g2^2 =", G[2]^2;
+SSliftingTest(G, ssLex());
+quit;

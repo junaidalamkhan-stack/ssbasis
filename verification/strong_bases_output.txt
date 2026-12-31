@@ -1,0 +1,13 @@
+Z/4, order dp: 500 elements tested, 0 not strongly reducible
+Z/6, order dp: 500 elements tested, 0 not strongly reducible
+Z/8, order dp: 500 elements tested, 0 not strongly reducible
+Z/12, order dp: 500 elements tested, 0 not strongly reducible
+Z/4, order lp: 500 elements tested, 0 not strongly reducible
+Z/6, order lp: 500 elements tested, 0 not strongly reducible
+Z/12, order lp: 500 elements tested, 0 not strongly reducible
+Z/6, order wp(2,3): 500 elements tested, 0 not strongly reducible
+Z/12, order wp(1,2): 500 elements tested, 0 not strongly reducible
+Control: in Z/6[x,y], I = <2x,3y> and f = 5xy lies in I; the generating set {2x,3y} is not strong, and std(I) adds xy:
+_[1]=3y
+_[2]=2x
+_[3]=xy

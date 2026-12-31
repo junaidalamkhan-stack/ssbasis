@@ -2,7 +2,10 @@
 
 ## Version 1.2.2 (December 2026)
 
-Documentation and labels only; the behaviour of the library is unchanged.
+The behaviour of the library is unchanged.
+
+* New scripts with stored outputs for the computations of the revised manuscript that were not yet in the repository: `examples/table1.sing` (Table 1), `examples/redundancy.sing` (Remark 3.19), `examples/remarks.sing` (Example 4.2(ii) with both tests, the first passes for Example 4.4 with p = 3, Remarks 4.5 and 4.6) and `verification/strong_bases.sing` (empirical test that Singular's standard bases over Z/n are strong).
+* `run_tests.sh` runs the new scripts, ignores lines with running times, and accepts outputs whose only differences are printed liftings, after checking every printed lifting with `verification/check_session_outputs.py --replace` (liftings are not unique and can differ between Singular versions, as for Additional test E with Singular 4.4.1).
 
 * Example labels, theorem numbers and the title synchronized with the revised manuscript (31 December 2026): the Z/6 computation formerly labelled "Example 4.4" is now "Additional test E"; the non-reduced algebra is Example 4.4 (formerly 4.6) and the dual numbers are Example 4.3 (formerly 4.5); the reduction test is Corollary 3.6 and the termination theorem Theorem 3.15. Stored outputs were relabelled accordingly.
 * Version header of `ssbasis.lib` and `CITATION.cff` updated.
