@@ -112,7 +112,7 @@ u3 = Y2+3*Y3   Omega (3)
 u4 = Y3*Y4+2*Y1   Omega (4)
    lifting: Y3*Y4+2*Y1
 RESULT: every generator lifts, so the generators form an SS-basis
-===== Example 4.4 (Z/6, natural grading) =====
+===== Additional test E (Z/6, natural grading) =====
 Generators, degrees, leading forms:
   f1 = x2+3y   degree (2)   leading form: x2
   f2 = xy+1   degree (2)   leading form: xy
@@ -160,7 +160,7 @@ Generators of ker(pi): 1
 u1 = Y2^3-Y1*Y2*Y3+Y3^2   Omega (12)
    lifting: Y2^3-Y1*Y2*Y3+Y3^2
 RESULT: every generator lifts, so the generators form an SS-basis
-===== Example 4.6 (non-reduced algebra): Q[x,y]/(x^2), natural grading, F = {y+xy} =====
+===== Example 4.4 (non-reduced algebra): Q[x,y]/(x^2), natural grading, F = {y+xy} =====
 Generators, degrees, leading forms:
   f1 = xy+y   degree (2)   leading form: xy
 Generators of ker(pi): 1
@@ -180,7 +180,7 @@ _[9]=7xy7+y7
 _[10]=8xy8+y8
 terminated:
 0
-===== Example 4.6 in characteristic 2: F = {y+xy, y^2} and completion of {y+xy} =====
+===== Example 4.4 in characteristic 2: F = {y+xy, y^2} and completion of {y+xy} =====
 Generators, degrees, leading forms:
   f1 = xy+y   degree (2)   leading form: xy
   f2 = y2   degree (2)   leading form: y2
@@ -194,7 +194,7 @@ passes:
 2
 terminated:
 1
-===== Example 4.6 in characteristic 3: F = {f, f^2, f^3} =====
+===== Example 4.4 in characteristic 3: F = {f, f^2, f^3} =====
 G[1]=xy+y
 G[2]=-xy2+y2
 G[3]=y3
@@ -210,7 +210,7 @@ u2 = Y1*Y2   Omega (5)
 u3 = Y2^2   Omega (6)
    lifting: Y2^2-Y1*Y3
 RESULT: every generator lifts, so the generators form an SS-basis
-===== Example 4.5 (dual numbers, weighted grading): S = Q[e]/(e^2), deg x = 1, deg y = 2 =====
+===== Example 4.3 (dual numbers, weighted grading): S = Q[e]/(e^2), deg x = 1, deg y = 2 =====
 Generators, degrees, leading forms:
   f1 = x+y   degree (2)   leading form: y
   f2 = ey   degree (2)   leading form: ey

@@ -93,9 +93,9 @@ def run_example(name, xnames, mod, W, F_str, claimed_LF, claimed_deg, U_str,
         extra(F, LF, D, xnames, ynames)
 
 # --------------------------------------------------------------------------
-# Example 1.6
+# Example 1.5
 # --------------------------------------------------------------------------
-print('\n=== Example 1.6 ===')
+print('\n=== Example 1.5 ===')
 W15 = [[1, 2, 0], [0, 1, 1]]
 f = parse('x^2*y*z^5+y^2*z^4+x^3*z+y^2', ['x', 'y', 'z'])
 record('1.6', 'upsilon(f) = (4,6)', deg(f, W15) == (4, 6), str(deg(f, W15)))
@@ -103,9 +103,9 @@ record('1.6', 'LF(f) = x^2yz^5 + y^2z^4',
        lead_form(f, W15) == parse('x^2*y*z^5+y^2*z^4', ['x', 'y', 'z']))
 
 # --------------------------------------------------------------------------
-# Remark 2.7: Z/4[x], natural grading, f = 1 + 2x
+# Remark 2.9: Z/4[x], natural grading, f = 1 + 2x
 # --------------------------------------------------------------------------
-print('\n=== Remark 2.7 ===')
+print('\n=== Remark 2.9 ===')
 f27 = parse('1+2*x', ['x'])
 record('2.7', '(1+2x)^2 = 1 in Z/4[x], so upsilon(f^2) = 0 < 2 = formal degree',
        mul(f27, f27, 4) == {(0,): 1})
@@ -231,9 +231,9 @@ f4 = parse('2*x+2*y', ['x', 'y'])
 record('Example 4.2(ii)', 'f4^2 = 0 in Z/4[x,y]', mul(f4, f4, 4) == {})
 
 # --------------------------------------------------------------------------
-# Example 4.4 (Z/6, natural grading)
+# Additional test E (Z/6, natural grading)
 # --------------------------------------------------------------------------
-run_example('Example 4.4', ['x', 'y'], 6, [[1, 1]],
+run_example('Additional test E', ['x', 'y'], 6, [[1, 1]],
     ['x^2+3*y', 'x*y+1', 'y^2+3*x', '3*x+3*y+1'],
     ['x^2', 'x*y', 'y^2', '3*x+3*y'], [(2,), (2,), (2,), (1,)],
     ['2*Y4', 'Y4^2+3*Y1+3*Y3', '5*Y1*Y3+Y2^2'], [(1,), (2,), (4,)],

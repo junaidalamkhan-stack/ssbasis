@@ -1,14 +1,15 @@
 /-
   SSOrder.lean — order-theoretic lemmas underlying the manuscript
-  "A Lifting Criterion for Subalgebra Bases beyond Term Orders and Integral
-  Domains", formalized in core Lean 4 (v4.15.0) WITHOUT Mathlib.
+  "A Lifting Criterion for Subalgebra Standard Bases in Monoid-Graded Rings with Zero Divisors",
+  formalized in core Lean 4 (v4.15.0) WITHOUT Mathlib.
 
   Scope: only the monoid/order layer of the paper is formalized here
-  (standing hypotheses of §1.3, the degree bookkeeping in Lemma 2.6(i),
+  (standing hypotheses of §1.1 and Remark 1.3, the degree bookkeeping in Lemma 2.7(i),
   cancellativity in the proof of Theorem 3.3, the least-element and
-  antichain steps of Lemma 3.8, the descent arguments behind Lemma 2.9,
+  antichain steps (the latter for the finiteness of formal-degree fibres,
+  which the revised manuscript no longer uses), the descent argument behind Lemma 2.11,
   the choice of a minimal Ω in Theorem 3.3, and the descent step of the
-  referee's termination argument for Algorithm 1).  Graded rings,
+  termination argument for Algorithm 1, Lemma 3.14 and Theorem 3.15).  Graded rings,
   polynomial rings, kernels and liftings are NOT formalized.
 
   Check with:  lean SSOrder.lean     (no output = success)
@@ -223,7 +224,7 @@ theorem exists_minimal (wf : WellFounded (fun a b : Γ => a < b)) (P : Γ → Pr
     rcases this with ⟨b, hb, hPb⟩
     exact ih b hb hPb
 
-/-- Descent step of the referee's termination argument for Algorithm 1:
+/-- Descent step of the termination argument for Algorithm 1 (Lemma 3.14):
     if `γ_k ≽ b` always, and `γ_{k+1} ≺ γ_k` whenever `γ_k ≻ b`, then some
     `γ_k = b`.  (Here `γ_k` is the least Ω of a representation of a fixed
     `h ∈ A` after `k` passes and `b = υ(h)`.) -/
@@ -295,19 +296,19 @@ theorem lex_wf : WellFounded (fun a b : Nat × Nat => LexLt a b) := by
   · exact Prod.Lex.left _ _ h1
   · simp only at e; subst e; exact Prod.Lex.right _ h2
 
-/-- Example 2.4: Ω(Y_{j+1}) = (2j+3, 2j+1) < (2j+4, 2j) = Ω(Y_1 Y_j). -/
+/-- Examples 2.5 and 3.20: Ω(Y_{j+1}) = (2j+3, 2j+1) < (2j+4, 2j) = Ω(Y_1 Y_j). -/
 theorem ex24_degree_drop (j : Nat) : LexLt (2 * j + 3, 2 * j + 1) (2 * j + 4, 2 * j) :=
   Or.inl (by show 2 * j + 3 < 2 * j + 4; omega)
 
-/-- Example 2.4: υ(g_n) = (2n+1, 2n-1) is additive along the identity
+/-- Examples 2.5 and 3.20: υ(g_n) = (2n+1, 2n-1) is additive along the identity
     deg(f_1) + deg(g_n) = deg(g_1 g_n) = deg(g_2 g_{n-1}). -/
 theorem ex24_degrees (n : Nat) (hn : 2 ≤ n) :
     ((3 : Nat) + (2 * n + 1), (1 : Nat) + (2 * n - 1)) =
       ((2 * 2 + 1) + (2 * (n - 1) + 1), (2 * 2 - 1) + (2 * (n - 1) - 1)) := by
   apply Prod.ext <;> simp <;> omega
 
-/-- Example 4.6: the formal degree (2,0) of Y_3^2 is lex-larger than the
-    actual degree (0,6) of f_3^2 = y^6 (Remark 2.7 phenomenon). -/
+/-- Example 4.2(i): the formal degree (2,0) of Y_3^2 is lex-larger than the
+    actual degree (0,6) of f_3^2 = y^6 (the phenomenon of Remark 2.9). -/
 theorem ex46_formal_vs_actual : LexLt (0, 6) (2, 0) := Or.inl (by decide)
 
 /-- Using the general results for this instance: 0 is least, cancellativity. -/

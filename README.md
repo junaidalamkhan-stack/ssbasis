@@ -14,11 +14,10 @@ Section 4.1 of the paper describes the library; Lemma 4.1 justifies its two main
 | Examples 2.5 and 3.20 | Nontermination under the lexicographic grading and a finite SS-basis under the natural grading |
 | Example 4.2(i) | Z/4, lexicographic multigrading |
 | Example 4.2(ii) | Z/4, natural grading and completion |
-| Example 4.4 | Z/6, natural grading |
-| Example 4.5 | Dual numbers with a weighted grading |
-| Example 4.6 | Non-reduced algebra in characteristics 0, 2 and 3 |
+| Example 4.3 | Dual numbers with a weighted grading |
+| Example 4.4 | Non-reduced algebra in characteristics 0, 2 and 3 |
 
-Additional tests A through D cover integer coefficients, natural grading, completion, and Z/6 multigrading. The scripts and stored outputs label these separately from the paper examples.
+Additional tests A through E cover integer coefficients, natural grading, completion, Z/6 multigrading and a Z/6 example under the natural grading. The scripts and stored outputs label these separately from the paper examples.
 
 ## Installation
 
@@ -43,7 +42,7 @@ L[1];                                   // adjoins 2x+2y; L[3] = 1: terminated
 | `ssLex()` | n × n identity: leading forms are leading terms for `lp` (x1 > … > xn) |
 | `ssCheckInput(G,W)` | validates the input; raises an `ERROR` with an explanation if unsupported |
 | `ssPolyDeg(p,W)`, `ssLeadForm(p,W)` | degree υ(p) and leading form Υ(p) in R (after reduction modulo the quotient ideal) |
-| `SSliftingTest(G,W)` | **reduction test** (default, Corollary 3.5): report with degrees and leading forms, homogeneous generators u of ker π with Ω(u), and for each u either the lifting obtained when the reduction of ψ(u) ends at 0, or the nonzero S-normal form of ψ(u) that it reaches (the element Algorithm 1 adjoins); then the verdict |
+| `SSliftingTest(G,W)` | **reduction test** (default, Corollary 3.6): report with degrees and leading forms, homogeneous generators u of ker π with Ω(u), and for each u either the lifting obtained when the reduction of ψ(u) ends at 0, or the nonzero S-normal form of ψ(u) that it reaches (the element Algorithm 1 adjoins); then the verdict |
 | `SSliftingTest(G,W,1)` | **lifting test** (Lemma 4.1(a)): for each u a lifting if one exists, otherwise "NO lifting" and a nonzero S-normal form of ψ(u). Decides liftability of every single u, but needs ker ψ, which can take far more time and memory. Both tests give the same verdict |
 | `SSliftingData(G,W[,e])` | the same information as a list (for scripts) |
 | `SScomplete(G,W,b)` | Algorithm 1 with at most `b` passes; returns `list(F', passes, terminated)` |
@@ -54,7 +53,7 @@ L[1];                                   // adjoins 2x+2y; L[3] = 1: terminated
 * **Coefficients** (`A0`): a field (characteristic 0 or p, also with parameters), `integer` (ℤ) or `(integer,n)` (ℤ/n).
 * **Ring**: a polynomial ring `A0[x1..xn]` or a quotient ring (`qring`) by an ideal that is homogeneous for `W`.
 * **Grading**: a k × n `intmat` `W` with non-negative entries; the degree of x^a is W·a, compared lexicographically (first row first).
-* **Variables of degree 0**: a variable whose column of `W` is zero has degree 0 and belongs to S = R₀. Then S = A0[those variables] modulo the degree-zero part of the quotient ideal. This is how the dual numbers ℚ[ε]/(ε²) are entered (Example 4.5): `ring r = 0,(e,x,y),dp; qring q = std(ideal(e2)); intmat W[1][3] = 0,1,2;`.
+* **Variables of degree 0**: a variable whose column of `W` is zero has degree 0 and belongs to S = R₀. Then S = A0[those variables] modulo the degree-zero part of the quotient ideal. This is how the dual numbers ℚ[ε]/(ε²) are entered (Example 4.3): `ring r = 0,(e,x,y),dp; qring q = std(ideal(e2)); intmat W[1][3] = 0,1,2;`.
 * **Generators**: an `ideal G`. Constants (degree 0) are allowed.
 
 ## Unsupported input (raises an ERROR)
@@ -72,8 +71,8 @@ L[1];                                   // adjoins 2x+2y; L[3] = 1: terminated
 
 With x₊ the variables of positive degree and x₀ those of degree 0:
 
-1. **ker π.** Homogeneous generators of ker π come from eliminating x₊ from I + ⟨Yᵢ − Υ(fᵢ)⟩ (Remark 3.9). They are split into Ω-homogeneous components and reduced modulo the degree-zero part of I.
-2. **Reduction test (default; Corollary 3.5).** For every generator u of ker π, ψ(u) is S-reduced with the reduction step below. F is an SS-basis iff every ψ(u) reduces to 0. A reduction that ends at 0 yields a lifting of u; one that does not yields the element Algorithm 1 adjoins. Only ker π is needed. A single u may have a lifting although the reduction of ψ(u) does not end at 0; then F is not an SS-basis anyway, and the verdict is the same as that of the lifting test.
+1. **ker π.** Homogeneous generators of ker π come from eliminating x₊ from I + ⟨Yᵢ − Υ(fᵢ)⟩ (Remark 3.10). They are split into Ω-homogeneous components and reduced modulo the degree-zero part of I.
+2. **Reduction test (default; Corollary 3.6).** For every generator u of ker π, ψ(u) is S-reduced with the reduction step below. F is an SS-basis iff every ψ(u) reduces to 0. A reduction that ends at 0 yields a lifting of u; one that does not yields the element Algorithm 1 adjoins. Only ker π is needed. A single u may have a lifting although the reduction of ψ(u) does not end at 0; then F is not an SS-basis anyway, and the verdict is the same as that of the lifting test.
 3. **Lifting test (optional third argument `1`; Lemma 4.1(a)).** ker ψ is obtained by eliminating x₊ from I + ⟨Yᵢ − fᵢ⟩ (with `eliminate` in a ring with order `dp`). u lifts iff its remainder modulo a standard basis of ker ψ, for a global order refining Ω, is 0 or of smaller Ω. The lifting printed is u minus the remainder.
 4. **Reduction step (Lemma 4.1(b)).** Υ(g) ∈ S[Υ(F)] iff its remainder modulo a standard basis of I + ⟨Yᵢ − Υ(fᵢ)⟩ for an elimination order involves no variable of x₊. The component of formal degree υ(g) of that remainder gives the reduction step.
 
@@ -81,7 +80,7 @@ Over ℤ and ℤ/n the method relies on Singular's standard bases over these rin
 
 ## Known limitations
 
-* Algorithm 1 need not terminate (it terminates iff a finite SS-basis exists, Theorem 3.17), so `SScomplete` takes a bound on the number of passes.
+* Algorithm 1 need not terminate (it terminates iff a finite SS-basis exists, Theorem 3.15), so `SScomplete` takes a bound on the number of passes.
 * The lifting test (`SSliftingTest(G,W,1)`) needs ker ψ, whose elimination can be slow for inhomogeneous generators over ℤ/n: one random case with three cubic generators over ℤ₆[x,y]/(y³) takes more than 20 s, while the default reduction test settles it in about 0.01 s. `SScomplete` always uses the reduction test.
 * When the basering is a `qring` over ℤ whose ideal contains a constant m (so that the coefficients are effectively ℤ/m), Singular 4.3.2 can leave terms with coefficient 0 after a multiplication. Version 1.2 removes such terms before leading forms are taken.
 * Gradings other than ℕᵏ-gradings by weight matrices, and coefficient rings other than fields, ℤ, ℤ/n and their quotients via degree-0 variables, are not implemented. The theory of Sections 2–3 is more general.
@@ -103,12 +102,12 @@ These scripts use no Singular code; they rely on exact arithmetic in pure Python
 |---|---|
 | `sslib.py` | exact polynomial arithmetic over ℤ, ℚ, ℤ/n; leading forms; formal degrees; exhaustive liftability test; degree-by-degree generation of ker π |
 | `test_sslib.py` | brute-force self-test of the ℤ/n linear algebra (3000 trials) |
-| `verify_examples.py` | 392 checks of the paper examples, Remark 2.8, and additional tests A through D |
+| `verify_examples.py` | 392 checks of the paper examples, Remark 2.9, and additional tests A through E |
 | `controls.py` | negative and positive controls for the checker |
-| `verify_new_examples.py` | Examples 4.5 (dual numbers) and 4.6 (non-reduced algebra, characteristics 0, 2, 3) |
+| `verify_new_examples.py` | Examples 4.3 (dual numbers) and 4.4 (non-reduced algebra, characteristics 0, 2, 3) |
 | `check_session_outputs.py` | every generator, lifting and normal form printed in `examples_output.txt` and `regression_output.txt` |
 | `crosscheck_v11.py N SEED [EXACT]` | N random cases (polynomial and quotient rings over ℚ, 𝔽₃, ℤ/4, ℤ/6; two gradings) for the reduction test (`EXACT` = 0, default) or the lifting test (`EXACT` = 1): every printed u, lifting and normal form, and the verdict against an exhaustive test. Results for seeds 11, 22, 33, 44 in `out_crosscheck_v11.txt` |
-| `lean/` | Lean 4 formalization of the order-theoretic lemmas (inherited from the referee's verification package; scope in `lean/lean_report.md`; `lean/check_axioms.sh` recompiles it and lists the axioms used) |
+| `lean/` | Lean 4 formalization of the order-theoretic lemmas (from an earlier verification package; scope in `lean/lean_report.md`; `lean/check_axioms.sh` recompiles it and lists the axioms used) |
 
 ## How to cite
 

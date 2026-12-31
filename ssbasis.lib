@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////////
-version="version ssbasis.lib 1.2 Nov_2026 ";
+version="version ssbasis.lib 1.2.2 Dec_2026 ";
 category="Commutative Algebra";
 info="
 LIBRARY:  ssbasis.lib    Subalgebra standard bases (SS-bases): lifting test and completion
@@ -24,7 +24,7 @@ OVERVIEW:
  for an elimination order (Lemma 4.1(b)).
 
  Reduction test (default).  For every generator u of ker(pi), psi(u) is
- reduced.  By Corollary 3.5 the f_i form an SS-basis iff every psi(u)
+ reduced.  By Corollary 3.6 the f_i form an SS-basis iff every psi(u)
  reduces to 0.  A reduction that ends at 0 yields a lifting of u; one that
  does not yields the element that Algorithm 1 adjoins.  Only ker(pi) is
  needed.
@@ -280,7 +280,7 @@ static proc ssXfree(poly p, int np)
 
 static proc ssCore(ideal G, intmat W, int exact)
 {
-  // exact = 0: reduction test (Corollary 3.5), which is also one pass of
+  // exact = 0: reduction test (Corollary 3.6), which is also one pass of
   //            Algorithm 1: psi(u) is reduced for every generator u of
   //            ker(pi); a reduction that ends at 0 gives a lifting of u;
   //            ok = 1 iff every reduction ends at 0.  ker(psi) is not needed
@@ -474,7 +474,7 @@ static proc ssCore(ideal G, intmat W, int exact)
     else
     {
       // the reduction ended at 0: psi(u) = psi(Hsum), and every term of Hsum
-      // has smaller Omega than u, so u - Hsum is a lifting (Corollary 3.5)
+      // has smaller Omega than u, so u - Hsum is a lifting (Corollary 3.6)
       if (!exact) { setring Q; Lifts[i] = string(U[i] - imap(E, Hsum)); setring R; }
     }
     }
@@ -509,7 +509,7 @@ RETURN:  list L with
          L[7]  list of strings: a nonzero S-normal form of psi(u_j) (an
                element that Algorithm 1 adjoins), or \"\"
          L[8]  ideal of these normal forms (in the basering)
-NOTE:    e = 0 (reduction test, Corollary 3.5): psi(u_j) is reduced for
+NOTE:    e = 0 (reduction test, Corollary 3.6): psi(u_j) is reduced for
          every j.  If the reduction ends at 0, L[6][j] is the lifting it
          yields and L[7][j] is empty; otherwise L[6][j] is empty and L[7][j]
          is the normal form reached.  L[1] = 1 iff every reduction ends at 0.
@@ -538,7 +538,7 @@ proc SSliftingTest(ideal G, intmat W, list #)
 RETURN:  string: generators, degrees and leading forms, homogeneous
          generators of ker(pi) with their formal degrees, for each generator
          u a lifting or a nonzero S-normal form of psi(u), and the verdict
-NOTE:    e = 0: reduction test (Corollary 3.5); a lifting is printed when
+NOTE:    e = 0: reduction test (Corollary 3.6); a lifting is printed when
          the reduction of psi(u) ends at 0, the normal form otherwise.
          e = 1: lifting test (Lemma 4.1(a)); a lifting is printed whenever u
          has one, and \"NO lifting\" with a normal form of psi(u) otherwise.

@@ -1,11 +1,11 @@
 # Lean 4 verification report
 
-**Manuscript:** *A Lifting Criterion for Subalgebra Bases beyond Term Orders and Integral Domains* (A. Abbas, J. A. Khan)
+**Manuscript:** *A Lifting Criterion for Subalgebra Standard Bases in Monoid-Graded Rings with Zero Divisors* (A. Abbas, J. A. Khan)
 **File:** `SSOrder.lean` (317 lines)
 **Toolchain:** Lean 4.15.0 (x86_64 Linux), core library only — **no Mathlib**
 **Date:** 17 October 2026
 
-> Inherited unchanged from the referee's verification package. Only this report was updated: references now use the numbering of the **revised** manuscript. The Lean names `ex24_*` refer to the submitted numbering (Example 2.4, now Example 2.5).
+> Inherited unchanged from an earlier verification package [AUTHORS: state its origin here]. Only this report was updated: references now use the numbering of the revised manuscript (31 December 2026). The Lean names `ex24_*` and `ex46_*` keep the labels of an earlier numbering; the table below gives the current references.
 
 ## Result
 
@@ -31,18 +31,18 @@
 
 | Statement | Role in the manuscript / report |
 |---|---|
-| Class `SS.OrdMonoid`: commutative monoid, strict total order, `a < b → a + c < b + c` | Standing hypothesis on Γ (Definition 1.1, Remark 1.4) |
+| Class `SS.OrdMonoid`: commutative monoid, strict total order, `a < b → a + c < b + c` | Standing hypothesis on Γ (Section 1.1, Remark 1.3) |
 | `add_right_cancel`: `a + c = b + c → a = b` | Cancellativity used in Theorem 3.3 (⇐) |
 | `lsum_lt_or_eq`, `lsum_le_of_forall2`: if `δₖ ≼ υₖ` for every k, then `∑δₖ ≺ ∑υₖ` unless the lists coincide | Degree bookkeeping in Lemma 2.7(i) |
-| `not_lt_zero`, `zero_le`: in a well-ordered compatible monoid, 0 is least | First step of Lemma 3.9 |
-| `fdeg_lt`: if every `υ(fᵢ) > 0` and `α ≤ β` componentwise, `α ≠ β`, then `deg_F(α) < deg_F(β)` | Antichain step of Lemma 3.9 |
+| `not_lt_zero`, `zero_le`: in a well-ordered compatible monoid, 0 is least | Remark 1.3 |
+| `fdeg_lt`: if every `υ(fᵢ) > 0` and `α ≤ β` componentwise, `α ≠ β`, then `deg_F(α) < deg_F(β)` | Antichain step for the finiteness of formal-degree fibres (not used in the revised manuscript) |
 | `no_infinite_descent` | Lemma 2.10 (termination of s-reduction) |
 | `exists_minimal` | Choice of a representation with minimal Ω in Theorem 3.3 (⇐) |
-| `descent_reaches` | Descent step of Lemma 3.12 and Theorem 3.13 (termination of Algorithm 1) |
+| `descent_reaches` | Lemma 3.14 and Theorem 3.15 (termination of Algorithm 1) |
 | `OrdMonoid (ℕ × ℕ)` instance with lexicographic order; `lex_wf` | The gradings of Examples 1.6, 2.5, 4.2, 4.6, 4.10 satisfy the hypotheses |
-| `ex24_degree_drop`: `(2j+3, 2j+1) < (2j+4, 2j)` | Degree drop in the liftings of Proposition 3.15 (Example 2.5) |
+| `ex24_degree_drop`: `(2j+3, 2j+1) < (2j+4, 2j)` | Degree drop in the liftings of Examples 2.5 and 3.20 |
 | `ex24_degrees` | Additivity of degrees along `g₁gₙ = g₂gₙ₋₁` |
-| `ex46_formal_vs_actual`: `(0,6) < (2,0)` | Example 4.6: formal degree of `Y₃²` exceeds the actual degree of `f₃² = y⁶` |
+| `ex46_formal_vs_actual`: `(0,6) < (2,0)` | Example 4.2(i): formal degree of `Y₃²` exceeds the actual degree of `f₃² = y⁶` |
 
 Core Lean 4 has no `List.Forall₂` without Mathlib or Batteries, so the file defines its own `Forall2`.
 

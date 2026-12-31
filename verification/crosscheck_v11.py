@@ -14,7 +14,7 @@ For each case and each printed generator u of ker(pi):
     nonzero in R and its leading form is NOT in S[LF(F)] (so it is not
     s-reducible);
   * the overall verdict (SS-basis or not) agrees with the exhaustive test:
-    an SS-basis iff every u lifts (Theorem 3.3, Corollary 3.5);
+    an SS-basis iff every u lifts (Theorem 3.3, Corollary 3.6);
 and the printed u's generate ker(pi) in all degrees <= 8.
 Usage: python3 crosscheck_v11.py NCASES SEED [EXACT]
   EXACT = 0 (default): reduction test, SSliftingTest(G, W)

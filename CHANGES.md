@@ -1,5 +1,13 @@
 # Changes
 
+## Version 1.2.2 (December 2026)
+
+Documentation and labels only; the behaviour of the library is unchanged.
+
+* Example labels, theorem numbers and the title synchronized with the revised manuscript (31 December 2026): the Z/6 computation formerly labelled "Example 4.4" is now "Additional test E"; the non-reduced algebra is Example 4.4 (formerly 4.6) and the dual numbers are Example 4.3 (formerly 4.5); the reduction test is Corollary 3.6 and the termination theorem Theorem 3.15. Stored outputs were relabelled accordingly.
+* Version header of `ssbasis.lib` and `CITATION.cff` updated.
+* Wording about the origin of verification material corrected [AUTHORS: confirm or state the origin].
+
 ## Version 1.2 (November 2026)
 
 **New default: the reduction test**
@@ -31,7 +39,7 @@
 
 **New**
 
-* `SScomplete(G,W,b)`: Algorithm 1 of the paper with a bound on the number of passes. Its reduction step decides membership of a leading form in S[Υ(F)] by a normal form modulo a standard basis of I + ⟨Yᵢ − Υ(fᵢ)⟩ for an elimination order (Lemma 4.1(b) of the paper). The procedure was adapted from a verification implementation written during refereeing, then extended to quotient rings and degree-0 variables, and retested (`examples/`, `tests/`, `verification/`).
+* `SScomplete(G,W,b)`: Algorithm 1 of the paper with a bound on the number of passes. Its reduction step decides membership of a leading form in S[Υ(F)] by a normal form modulo a standard basis of I + ⟨Yᵢ − Υ(fᵢ)⟩ for an elimination order (Lemma 4.1(b) of the paper). The procedure was adapted from an earlier verification implementation, then extended to quotient rings and degree-0 variables, and retested (`examples/`, `tests/`, `verification/`).
 * When no lifting exists, `SSliftingTest` now prints a nonzero S-normal form of ψ(u), which is the element Algorithm 1 adjoins.
 * `SSliftingData(G,W)`: the results as a list, for use in scripts.
 * Variables with a zero column in `W` are treated as degree-0 variables belonging to S = R₀. This makes coefficient rings such as ℚ[y] or the dual numbers available.
