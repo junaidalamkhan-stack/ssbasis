@@ -11,7 +11,7 @@ Section 4.1 of the paper describes the library; Lemma 4.1 justifies its two main
 
 | Paper reference | Computation |
 |---|---|
-| Examples 2.5 and 3.20 | Nontermination under the lexicographic grading and a finite SS-basis under the natural grading |
+| Example 3.20 | Nontermination under the lexicographic grading and a finite SS-basis under the natural grading |
 | Example 4.2(i) | Z/4, lexicographic multigrading |
 | Example 4.2(ii) | Z/4, natural grading and completion |
 | Example 4.3 | Dual numbers with a weighted grading |
@@ -35,8 +35,12 @@ ring r = (integer,4),(x,y),dp;
 ideal G = xy3+y4, y3+2y, 2x+y3;
 SSliftingTest(G, ssNatural());          // Example 4.2(ii): NOT an SS-basis
 list L = SScomplete(G, ssNatural(), 10);
-L[1];                                   // adjoins 2x+2y; L[3] = 1: terminated
+L[1];                                   // adjoins 2x+2y
+L[2];                                   // number of passes
+L[3];                                   // 1: the last pass adjoined nothing
 ```
+
+This is the session of Example 4.2(ii) that earlier versions of the paper printed in Section 4.1.
 
 ## Procedures
 
@@ -106,7 +110,7 @@ These scripts use no Singular code; they rely on exact arithmetic in pure Python
 |---|---|
 | `sslib.py` | exact polynomial arithmetic over ℤ, ℚ, ℤ/n; leading forms; formal degrees; exhaustive liftability test; degree-by-degree generation of ker π |
 | `test_sslib.py` | brute-force self-test of the ℤ/n linear algebra (3000 trials) |
-| `verify_examples.py` | 392 checks of the paper examples, Remark 2.9, and additional tests A through E |
+| `verify_examples.py` | 392 checks of the paper examples (including f = 1 + 2x over ℤ/4 from the Introduction), a leading-form computation for an ℕ²-grading, and additional tests A through E |
 | `controls.py` | negative and positive controls for the checker |
 | `verify_new_examples.py` | Examples 4.3 (dual numbers) and 4.4 (non-reduced algebra, characteristics 0, 2, 3) |
 | `check_session_outputs.py` | every generator, lifting and normal form printed in `examples_output.txt` and `regression_output.txt` |

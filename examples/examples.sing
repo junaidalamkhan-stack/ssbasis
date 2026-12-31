@@ -1,5 +1,5 @@
 // examples.sing -- paper examples and additional tests
-// (Examples 2.5, 3.20, 4.2, 4.3, 4.4 of the revised manuscript), using ssbasis.lib.
+// (Examples 3.20, 4.2, 4.3, 4.4 of the paper), using ssbasis.lib.
 // Usage (from this folder):  Singular -q examples.sing
 // The expected output is examples_output.txt.
 LIB "../ssbasis.lib";

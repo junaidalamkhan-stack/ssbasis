@@ -93,23 +93,23 @@ def run_example(name, xnames, mod, W, F_str, claimed_LF, claimed_deg, U_str,
         extra(F, LF, D, xnames, ynames)
 
 # --------------------------------------------------------------------------
-# Example 1.5
+# Leading form for an N^2-grading (an example of earlier versions of the paper)
 # --------------------------------------------------------------------------
-print('\n=== Example 1.5 ===')
+print('\n=== Leading form for an N^2-grading ===')
 W15 = [[1, 2, 0], [0, 1, 1]]
 f = parse('x^2*y*z^5+y^2*z^4+x^3*z+y^2', ['x', 'y', 'z'])
-record('1.6', 'upsilon(f) = (4,6)', deg(f, W15) == (4, 6), str(deg(f, W15)))
-record('1.6', 'LF(f) = x^2yz^5 + y^2z^4',
+record('LF', 'upsilon(f) = (4,6)', deg(f, W15) == (4, 6), str(deg(f, W15)))
+record('LF', 'LF(f) = x^2yz^5 + y^2z^4',
        lead_form(f, W15) == parse('x^2*y*z^5+y^2*z^4', ['x', 'y', 'z']))
 
 # --------------------------------------------------------------------------
-# Remark 2.9: Z/4[x], natural grading, f = 1 + 2x
+# Introduction: Z/4[x], natural grading, f = 1 + 2x
 # --------------------------------------------------------------------------
-print('\n=== Remark 2.9 ===')
+print('\n=== Introduction: f = 1 + 2x over Z/4 ===')
 f27 = parse('1+2*x', ['x'])
-record('2.7', '(1+2x)^2 = 1 in Z/4[x], so upsilon(f^2) = 0 < 2 = formal degree',
+record('intro', '(1+2x)^2 = 1 in Z/4[x], so upsilon(f^2) = 0 < 2 = formal degree',
        mul(f27, f27, 4) == {(0,): 1})
-record('2.7', 'LF(f)^2 = (2x)^2 = 0 in Z/4[x]', mul(lead_form(f27, [[1]]), lead_form(f27, [[1]]), 4) == {})
+record('intro', 'LF(f)^2 = (2x)^2 = 0 in Z/4[x]', mul(lead_form(f27, [[1]]), lead_form(f27, [[1]]), 4) == {})
 
 # --------------------------------------------------------------------------
 # Additional test A (over Z)

@@ -4,10 +4,10 @@
   formalized in core Lean 4 (v4.15.0) WITHOUT Mathlib.
 
   Scope: only the monoid/order layer of the paper is formalized here
-  (standing hypotheses of §1.1 and Remark 1.3, the degree bookkeeping in Lemma 2.7(i),
+  (standing hypotheses of §1.1 and Remark 1.3, the degree bookkeeping in Lemma 2.6(i),
   cancellativity in the proof of Theorem 3.3, the least-element and
   antichain steps (the latter for the finiteness of formal-degree fibres,
-  which the revised manuscript no longer uses), the descent argument behind Lemma 2.11,
+  which the revised manuscript no longer uses), the descent argument behind Lemma 2.10,
   the choice of a minimal Ω in Theorem 3.3, and the descent step of the
   termination argument for Algorithm 1, Lemma 3.14 and Theorem 3.15).  Graded rings,
   polynomial rings, kernels and liftings are NOT formalized.
@@ -195,9 +195,9 @@ theorem fdeg_lt :
   | [], [], _ :: _, _, hla, _, _, _ => by simp at hla
   | _ :: _, _ :: _, [], _, hla, _, _, _ => by simp at hla
 
-/-! ### Lemma 2.9, Theorem 3.3 and the termination argument: descent -/
+/-! ### Lemma 2.10, Theorem 3.3 and the termination argument: descent -/
 
-/-- Lemma 2.9: there is no infinite strictly descending sequence of degrees. -/
+/-- Lemma 2.10: there is no infinite strictly descending sequence of degrees. -/
 theorem no_infinite_descent (wf : WellFounded (fun a b : Γ => a < b)) (γ : Nat → Γ) : ¬ ∀ k, γ (k + 1) < γ k := by
   intro hdesc
   have key : ∀ a : Γ, ∀ k, γ k = a → False := by
@@ -247,7 +247,7 @@ namespace Examples
 open SS
 
 /-- `ℕ²` with the lexicographic order comparing the first coordinate first
-    (Examples 1.5, 2.4, 4.1, 4.6, 4.10). -/
+    (Examples 3.20 and 4.2(i), and additional tests A and D). -/
 def LexLt (p q : Nat × Nat) : Prop := p.1 < q.1 ∨ (p.1 = q.1 ∧ p.2 < q.2)
 
 instance : SS.OrdMonoid (Nat × Nat) where
@@ -296,11 +296,11 @@ theorem lex_wf : WellFounded (fun a b : Nat × Nat => LexLt a b) := by
   · exact Prod.Lex.left _ _ h1
   · simp only at e; subst e; exact Prod.Lex.right _ h2
 
-/-- Examples 2.5 and 3.20: Ω(Y_{j+1}) = (2j+3, 2j+1) < (2j+4, 2j) = Ω(Y_1 Y_j). -/
+/-- Example 3.20: Ω(Y_{j+1}) = (2j+3, 2j+1) < (2j+4, 2j) = Ω(Y_1 Y_j). -/
 theorem ex24_degree_drop (j : Nat) : LexLt (2 * j + 3, 2 * j + 1) (2 * j + 4, 2 * j) :=
   Or.inl (by show 2 * j + 3 < 2 * j + 4; omega)
 
-/-- Examples 2.5 and 3.20: υ(g_n) = (2n+1, 2n-1) is additive along the identity
+/-- Example 3.20: υ(g_n) = (2n+1, 2n-1) is additive along the identity
     deg(f_1) + deg(g_n) = deg(g_1 g_n) = deg(g_2 g_{n-1}). -/
 theorem ex24_degrees (n : Nat) (hn : 2 ≤ n) :
     ((3 : Nat) + (2 * n + 1), (1 : Nat) + (2 * n - 1)) =
@@ -308,7 +308,7 @@ theorem ex24_degrees (n : Nat) (hn : 2 ≤ n) :
   apply Prod.ext <;> simp <;> omega
 
 /-- Example 4.2(i): the formal degree (2,0) of Y_3^2 is lex-larger than the
-    actual degree (0,6) of f_3^2 = y^6 (the phenomenon of Remark 2.9). -/
+    actual degree (0,6) of f_3^2 = y^6 (the phenomenon of Remark 2.8). -/
 theorem ex46_formal_vs_actual : LexLt (0, 6) (2, 0) := Or.inl (by decide)
 
 /-- Using the general results for this instance: 0 is least, cancellativity. -/

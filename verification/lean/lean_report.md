@@ -33,14 +33,14 @@
 |---|---|
 | Class `SS.OrdMonoid`: commutative monoid, strict total order, `a < b → a + c < b + c` | Standing hypothesis on Γ (Section 1.1, Remark 1.3) |
 | `add_right_cancel`: `a + c = b + c → a = b` | Cancellativity used in Theorem 3.3 (⇐) |
-| `lsum_lt_or_eq`, `lsum_le_of_forall2`: if `δₖ ≼ υₖ` for every k, then `∑δₖ ≺ ∑υₖ` unless the lists coincide | Degree bookkeeping in Lemma 2.7(i) |
+| `lsum_lt_or_eq`, `lsum_le_of_forall2`: if `δₖ ≼ υₖ` for every k, then `∑δₖ ≺ ∑υₖ` unless the lists coincide | Degree bookkeeping in Lemma 2.6(i) |
 | `not_lt_zero`, `zero_le`: in a well-ordered compatible monoid, 0 is least | Remark 1.3 |
 | `fdeg_lt`: if every `υ(fᵢ) > 0` and `α ≤ β` componentwise, `α ≠ β`, then `deg_F(α) < deg_F(β)` | Antichain step for the finiteness of formal-degree fibres (not used in the revised manuscript) |
 | `no_infinite_descent` | Lemma 2.10 (termination of s-reduction) |
 | `exists_minimal` | Choice of a representation with minimal Ω in Theorem 3.3 (⇐) |
 | `descent_reaches` | Lemma 3.14 and Theorem 3.15 (termination of Algorithm 1) |
-| `OrdMonoid (ℕ × ℕ)` instance with lexicographic order; `lex_wf` | The gradings of Examples 1.6, 2.5, 4.2, 4.6, 4.10 satisfy the hypotheses |
-| `ex24_degree_drop`: `(2j+3, 2j+1) < (2j+4, 2j)` | Degree drop in the liftings of Examples 2.5 and 3.20 |
+| `OrdMonoid (ℕ × ℕ)` instance with lexicographic order; `lex_wf` | The lexicographic ℕ²-gradings of Examples 3.20 and 4.2(i) and of additional tests A and D satisfy the hypotheses |
+| `ex24_degree_drop`: `(2j+3, 2j+1) < (2j+4, 2j)` | Degree drop in the liftings of Example 3.20 |
 | `ex24_degrees` | Additivity of degrees along `g₁gₙ = g₂gₙ₋₁` |
 | `ex46_formal_vs_actual`: `(0,6) < (2,0)` | Example 4.2(i): formal degree of `Y₃²` exceeds the actual degree of `f₃² = y⁶` |
 
