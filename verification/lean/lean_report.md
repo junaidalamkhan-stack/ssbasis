@@ -5,7 +5,7 @@
 **Toolchain:** Lean 4.15.0 (x86_64 Linux), core library only — **no Mathlib**
 **Date:** 17 October 2026
 
-> Inherited unchanged from an earlier verification package [AUTHORS: state its origin here]. Only this report was updated: references now use the numbering of the revised manuscript (31 December 2026). The Lean names `ex24_*` and `ex46_*` keep the labels of an earlier numbering; the table below gives the current references.
+> Inherited unchanged from the referee's verification package. Only this report was updated: references now use the numbering of the current manuscript (compact version, 31 December 2026). The Lean names `ex24_*` and `ex46_*` keep the labels of an earlier numbering; the table below gives the current references.
 
 ## Result
 

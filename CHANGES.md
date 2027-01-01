@@ -1,16 +1,14 @@
 # Changes
 
-## Version 1.2.2 (December 2026)
+## Version 1.2.2 (January 2027)
 
 The behaviour of the library is unchanged.
 
 * New scripts with stored outputs for the computations of the revised manuscript that were not yet in the repository: `examples/table1.sing` (Table 1), `examples/redundancy.sing` (Remark 3.19), `examples/remarks.sing` (Example 4.2(ii) with both tests, the first passes for Example 4.4 with p = 3, Remarks 4.5 and 4.6) and `verification/strong_bases.sing` (empirical test that Singular's standard bases over Z/n are strong).
 * `run_tests.sh` runs the new scripts, ignores lines with running times, and accepts outputs whose only differences are printed liftings, after checking every printed lifting with `verification/check_session_outputs.py --replace` (liftings are not unique and can differ between Singular versions, as for Additional test E with Singular 4.4.1).
-
 * Example labels, theorem numbers and the title synchronized with the revised manuscript (31 December 2026): the Z/6 computation formerly labelled "Example 4.4" is now "Additional test E"; the non-reduced algebra is Example 4.4 (formerly 4.6) and the dual numbers are Example 4.3 (formerly 4.5); the reduction test is Corollary 3.6 and the termination theorem Theorem 3.15. Stored outputs were relabelled accordingly.
 * Labels synchronized with the compact version of the manuscript, in which Section 2 was renumbered: Example 2.5 merged into Example 3.20; Lemma 2.6 (formerly 2.7), Lemma 2.10 (formerly 2.11) and Remark 2.8 (formerly 2.9) in the Lean comments and report; the checks formerly labelled "Example 1.5" and "Remark 2.9" in `verify_examples.py` are now "Leading form for an N^2-grading" and "Introduction: f = 1 + 2x over Z/4". The README quick start contains the complete session of Example 4.2(ii). Section 3 and 4 numbers are unchanged.
 * Version header of `ssbasis.lib` and `CITATION.cff` updated.
-* Wording about the origin of verification material corrected [AUTHORS: confirm or state the origin].
 
 ## Version 1.2 (November 2026)
 

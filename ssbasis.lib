@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////////
-version="version ssbasis.lib 1.2.2 Dec_2026 ";
+version="version ssbasis.lib 1.2.2 Jan_2027 ";
 category="Commutative Algebra";
 info="
 LIBRARY:  ssbasis.lib    Subalgebra standard bases (SS-bases): lifting test and completion

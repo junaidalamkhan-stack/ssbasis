@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 title: "ssbasis.lib: subalgebra standard bases (SS-bases) in Singular"
 version: "1.2.2"
-date-released: "[RELEASE DATE]"
+date-released: "2027-01-01"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/junaidalamkhan-stack/ssbasis"
 keywords:
